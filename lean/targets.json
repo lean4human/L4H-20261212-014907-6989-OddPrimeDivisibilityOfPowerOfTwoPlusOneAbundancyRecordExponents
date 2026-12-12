@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014907-6989-OddPrimeDivisibilityOfPowerOfTwoPlusOneAbundancyRecordExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors and let $h(m)=\\sigma(m)/m$. For a positive integer $j$, put $K(j)=h(2^j+1)$. List in increasing order as $a_1<a_2<\\cdots$ the positive exponents $j$ for which\n$$\nK(i)<K(j)\\qquad\\text{for every integer }1\\le i<j.\n$$\n\nIs it true that for every odd prime $p$ and every positive integer $N$, there exists an integer $n\\ge N$ such that $p\\mid a_n$?",
+          "title": "Odd prime divisibility of abundancy record exponents for powers of two plus one",
+          "value": "The question links strict records of the divisor sum ratio to the distribution of their exponents among multiples of each odd prime."
+        },
+        "zh": {
+          "statement": "对正整数 $m$，令 $\\sigma(m)$ 为 $m$ 的正约数之和，并令 $h(m)=\\sigma(m)/m$。对正整数 $j$，令 $K(j)=h(2^j+1)$。把满足下列条件的正整数指数 $j$ 按从小到大的顺序列为 $a_1<a_2<\\cdots$。\n$$\n\\text{对每个满足 }1\\le i<j\\text{ 的整数 }i,\\qquad K(i)<K(j).\n$$\n\n是否对每个奇素数 $p$ 和每个正整数 $N$，都存在整数 $n\\ge N$，使得 $p\\mid a_n$？",
+          "title": "二的幂加一的丰度纪录指数与奇素数整除性",
+          "value": "本问题研究约数和比值的严格纪录与纪录指数在每个奇素数的倍数中的分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Three, the open question in the first paragraph on page eighteen. The definition of the abundancy index is on page two. The definition of the strict record sequence follows Theorem Thirty-Seven on page seventeen.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky posed the question and defined the strict record sequence. In Theorem Thirty-Seven he proved the unboundedness of the abundancy values that yields infinitely many strict records.",
+        "revision": "ac164d06d95cb5b342f217d4ed4a39190f2f0a1f",
+        "sha256": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d"
+      },
+      "state": "preparing",
+      "target_digest": "1ab62d920c05543e41ff5ddec0292bfca0d2628cfa75ce7cb0c409811ea26ba8"
+    }
+  }
 }
