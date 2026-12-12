@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors and let $h(m)=\\sigma(m)/m$.",
+      "id": "divisor-sum-and-abundancy",
+      "lean_fragment": "let abundancy : ℕ → ℚ := fun m =>\n    (↑(Finset.sum (Nat.divisors m) (fun d => d)) : ℚ) / (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $j$, put $K(j)=h(2^j+1)$.",
+      "id": "powers-of-two-plus-one",
+      "lean_fragment": "let k : ℕ → ℚ := fun j => abundancy (2 ^ j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List in increasing order as $a_1<a_2<\\cdots$ the positive exponents $j$ for which\n$$\nK(i)<K(j)\\qquad\\text{for every integer }1\\le i<j.\n$$",
+      "id": "strict-records",
+      "lean_fragment": "0 < j ∧ p ∣ j ∧\n        (∀ i : ℕ, 0 < i → i < j → k i < k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zelinsky proves in Theorem Thirty-Seven that $K$ is unbounded, so the sequence of strict record exponents is infinite.",
+      "id": "infinitude-of-records",
+      "lean_fragment": "∀ B : ℕ, ∃ j : ℕ,\n      B ≤ j ∧ 0 < j ∧ p ∣ j ∧\n        (∀ i : ℕ, 0 < i → i < j → k i < k j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every odd prime $p$ and every positive integer $N$, there exists an integer $n\\ge N$ such that $p\\mid a_n$?",
+      "id": "odd-prime-divisibility",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → Odd p →\n    ∀ B : ℕ, ∃ j : ℕ,\n      B ≤ j ∧ 0 < j ∧ p ∣ j ∧\n        (∀ i : ℕ, 0 < i → i < j → k i < k j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac164d06d95cb5b342f217d4ed4a39190f2f0a1f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes the question by asking for an arbitrarily large strict record exponent divisible by each selected odd prime. This agrees with the statement about arbitrarily large record positions.",
+      "credit": "Joshua Zelinsky posed the divisibility question on page eighteen. On page seventeen he defined the strict record sequence and proved unboundedness of the abundance values in Theorem Thirty-Seven.",
+      "motivation": "Powers of two plus one have unbounded abundance and hence infinitely many strict records. Zelinsky asks how these record exponents are distributed among multiples of each odd prime.",
+      "statement": "For a positive integer $m$, let $\\sigma(m)$ be the sum of its positive divisors and let $h(m)=\\sigma(m)/m$. For a positive integer $j$, put $K(j)=h(2^j+1)$. List in increasing order as $a_1<a_2<\\cdots$ the positive exponents $j$ for which\n$$\nK(i)<K(j)\\qquad\\text{for every integer }1\\le i<j.\n$$\n\nIs it true that for every odd prime $p$ and every positive integer $N$, there exists an integer $n\\ge N$ such that $p\\mid a_n$?",
+      "title": "Odd prime divisibility of abundancy record exponents for powers of two plus one"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个奇素数要求存在任意大的正整数纪录指数，并要求该素数整除该指数。纪录序列严格递增，因此这与要求纪录序号任意大等价。",
+      "credit": "约书亚·泽林斯基在第十八页首段提出整除性问题，在第十七页定义严格纪录序列，并在定理三十七中证明对应的丰度值无上界。",
+      "motivation": "二的幂加一所得整数的丰度无上界，因此有无穷多个严格纪录。泽林斯基进一步询问，对每个奇素数，是否有任意大的纪录指数是它的倍数。",
+      "statement": "对正整数 $m$，令 $\\sigma(m)$ 为 $m$ 的正约数之和，并令 $h(m)=\\sigma(m)/m$。对正整数 $j$，令 $K(j)=h(2^j+1)$。把满足下列条件的正整数指数 $j$ 按从小到大的顺序列为 $a_1<a_2<\\cdots$。\n$$\n\\text{对每个满足 }1\\le i<j\\text{ 的整数 }i,\\qquad K(i)<K(j).\n$$\n\n是否对每个奇素数 $p$ 和每个正整数 $N$，都存在整数 $n\\ge N$，使得 $p\\mid a_n$？",
+      "title": "二的幂加一的丰度纪录指数与奇素数整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014907-6989-OddPrimeDivisibilityOfPowerOfTwoPlusOneAbundancyRecordExponents",
+  "review_scope": {
+    "boundary_cases": "The predecessor test at exponent one is empty. Exponent zero is excluded from candidates and predecessors. A witness for bound one covers bound zero. Oddness excludes prime two.",
+    "correspondence": {
+      "conclusion": "For each odd prime and every lower bound, a positive strict record exponent at least that bound is divisible by the prime.",
+      "correspondence": "Each term of the positive increasing enumeration is at least as large as its position. Any record exponent at least the term of a prescribed position must occur at or after that position.",
+      "definitions": "Pages one and two define the divisor sum and its ratio to a positive argument. Page seventeen specializes the ratio to powers of two plus one and defines a strict record against every earlier positive exponent.",
+      "hypotheses": "The prime must be both prime and odd. Candidates and predecessors are positive. Theorem Thirty-Seven justifies the infinite enumeration in the source.",
+      "reviewer": "site-review-UMgtY5l_mVOfg4u-pUUnZRYEnbzNCGC5IaTwEIhFwzg",
+      "scope": "The target gives the affirmative proposition in Zelinsky’s plus-one question on page eighteen. The parity conjecture, minus-one divisibility and Conjecture Thirty-Six are independent source statements.",
+      "source_statement": "The first paragraph on page eighteen asks whether each odd prime divides the exponent at arbitrarily large positions in the strict record sequence for the abundance of powers of two plus one."
+    },
+    "dependencies": "The paper correspondence uses the definitions on pages one and two and the record definition and unboundedness on page seventeen. The Lean definition imports Mathlib for natural divisors, finite sums, rational arithmetic, primality, oddness and divisibility.",
+    "domains": "Positive integers give the original divisor-sum arguments, record candidates, predecessors and sequence positions. Lean uses naturals for discrete variables and rationals for abundance.",
+    "nonvacuity": "Theorem Thirty-Seven makes the record sequence infinite. The published list contains exponent three, illustrating divisibility by the odd prime three.",
+    "preparer": "site-publication-ac164d06d95cb5b342f217d4ed4a39190f2f0a1f",
+    "reviewer": "site-review-UMgtY5l_mVOfg4u-pUUnZRYEnbzNCGC5IaTwEIhFwzg",
+    "source_sha256": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d",
+    "target_digest": "1ab62d920c05543e41ff5ddec0292bfca0d2628cfa75ce7cb0c409811ea26ba8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Three, the open question in the first paragraph on page eighteen. The definition of the abundancy index is on page two. The definition of the strict record sequence follows Theorem Thirty-Seven on page seventeen.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky posed the question and defined the strict record sequence. In Theorem Thirty-Seven he proved the unboundedness of the abundancy values that yields infinitely many strict records.",
+    "revision": "ac164d06d95cb5b342f217d4ed4a39190f2f0a1f",
+    "sha256": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d"
+  },
+  "source_digest": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d",
+  "sources": {
+    "README.md": {
+      "sha256": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let abundancy : ℕ → ℚ := fun m =>\n    (↑(Finset.sum (Nat.divisors m) (fun d => d)) : ℚ) / (m : ℚ)\n  let k : ℕ → ℚ := fun j => abundancy (2 ^ j + 1)\n  ∀ p : ℕ, Nat.Prime p → Odd p →\n    ∀ B : ℕ, ∃ j : ℕ,\n      B ≤ j ∧ 0 < j ∧ p ∣ j ∧\n        (∀ i : ℕ, 0 < i → i < j → k i < k j)\n",
+    "state": "preparing",
+    "target_digest": "1ab62d920c05543e41ff5ddec0292bfca0d2628cfa75ce7cb0c409811ea26ba8"
+  },
+  "target_id": "proposition"
+}
