@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target uses the local abundance function only on positive integers, so each actual denominator is positive.",
+      "clause": "divisor-sum-and-abundancy",
+      "conclusion": "The resulting exact rational is the ratio of the positive divisor sum to its argument, as in the paper.",
+      "definitions": "The natural divisors are summed once each. The sum and its argument are cast to rationals before division.",
+      "dependencies": "Natural divisors, a finite sum and rational division formalize the definitions on pages one and two.",
+      "hypotheses": "Positivity of each argument follows from adding one to a natural-number power of two.",
+      "nonvacuity": "Exponent one gives argument three, whose divisor sum is four and whose abundance is four thirds.",
+      "quantifiers": "The definition ranges over positive integers. All abundance evaluations in the target occur at positive arguments.",
+      "scope_and_credit": "Zelinsky recalls the standard divisor sum on page one and defines the abundance index on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive exponent condition removes exponent zero from both the witness and the predecessor comparisons.",
+      "clause": "powers-of-two-plus-one",
+      "conclusion": "The local function agrees with the function K on page seventeen immediately before Theorem Thirty-Seven.",
+      "definitions": "The exponent applies to base two inside the abundance argument. One is added after exponentiation.",
+      "dependencies": "This definition uses the abundance ratio and the plus-one function displayed on page seventeen.",
+      "hypotheses": "The natural power plus one is positive, giving an admissible argument to the divisor sum ratio.",
+      "nonvacuity": "The sequence starts at exponent one and evaluates the ratio there at the positive integer three.",
+      "quantifiers": "The source exponents are positive integers. Lean imposes positivity on the candidate exponent and each predecessor.",
+      "scope_and_credit": "The formalized question is about Zelinsky’s plus-one family. His minus-one family has a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent one has no positive predecessor. It satisfies the empty universal comparison and appears first in the source list.",
+      "clause": "strict-records",
+      "conclusion": "The candidate beats all earlier values, even at exponents that were never records. An earlier tie disqualifies it.",
+      "definitions": "A strict record has a value strictly greater than each earlier value. The source enumerates all such exponents in increasing order.",
+      "dependencies": "The record predicate uses strict comparison of the abundance ratios defined immediately before the record discussion.",
+      "hypotheses": "The candidate must be positive. A predecessor participates precisely if it is positive and strictly smaller than the candidate.",
+      "nonvacuity": "The listed term three illustrates a later record where the set of predecessor exponents is nonempty.",
+      "quantifiers": "Every earlier positive exponent is tested for each candidate. The universal predecessor binder is inside the witness condition.",
+      "scope_and_credit": "The definition follows Theorem Thirty-Seven on page seventeen. The subsequent parity conjecture is a separate statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every finite initial segment has a finite maximum. Unboundedness supplies a first later exponent that exceeds it and is therefore a new record.",
+      "clause": "infinitude-of-records",
+      "conclusion": "The source lists records at every positive position. The selected question adds divisibility of witnesses at arbitrarily large positions.",
+      "definitions": "A finite list of strict records has a last record value that bounds every later term. Unboundedness therefore gives infinitely many records.",
+      "dependencies": "Theorem Thirty-Seven on page seventeen provides the infinitude needed to compare bounds on positions with bounds on exponents.",
+      "hypotheses": "Theorem Thirty-Seven supplies a result used to justify the infinite source enumeration. The Lean target directly quantifies over exponents.",
+      "nonvacuity": "The first record occurs at one, and arbitrarily many further records allow every requested positive position in the enumeration.",
+      "quantifiers": "Theorem Thirty-Seven gives unbounded values on positive exponents, and the source record positions range over all positive integers.",
+      "scope_and_credit": "The unboundedness proof is by Zelinsky. He presents the record divisibility assertion as an open question on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness at bound one also covers bound zero. The witness exponent must be positive and the prime two is excluded by oddness.",
+      "clause": "odd-prime-divisibility",
+      "conclusion": "Strict increase and positivity give a term at least as large as its position. Conversely, imposing the exponent bound given by the term at position N forces its witness position to be at least N. Both directions preserve divisibility.",
+      "definitions": "The term at the witness position in the paper is the exponent directly bound by Lean and required to satisfy the record predicate.",
+      "dependencies": "The equivalence uses the infinite increasing record enumeration. The Lean predicate uses natural divisibility and exact rational inequality.",
+      "hypotheses": "Lean requires the prime to be both odd and prime. A position at or above a positive bound is positive.",
+      "nonvacuity": "The prime three is admissible and the published list includes exponent three, illustrating the divisibility condition for a specific bound.",
+      "quantifiers": "Each odd prime is universally quantified first. Every lower bound admits a witness that can depend on that prime and bound.",
+      "scope_and_credit": "The first paragraph of page eighteen poses this plus-one divisibility question with an affirmative expectation. The adjacent parity and minus-one questions have their own statements.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a311354828b9bb85f4993ba98273e076cee056395c095e26ea7b80c554e5ef4",
+  "repository": "lean4human/L4H-20261212-014907-6989-OddPrimeDivisibilityOfPowerOfTwoPlusOneAbundancyRecordExponents",
+  "reviewer_operation": "site-review-UMgtY5l_mVOfg4u-pUUnZRYEnbzNCGC5IaTwEIhFwzg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages one and two determine the divisor sum and exact abundance ratio. Page seventeen defines the plus-one family, proves unboundedness and gives its increasing strict record enumeration. Page eighteen asks whether each odd prime divides record exponents at arbitrarily large positions. These clauses account for all definitions, the positivity and strict comparison, both prime hypotheses and divisibility in the stated quantifier order. An infinite strictly increasing positive sequence makes arbitrarily large positions equivalent to arbitrarily large record exponents.",
+  "source_digest": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d",
+  "target_id": "proposition"
+}

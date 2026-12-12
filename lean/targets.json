@@ -24,6 +24,30 @@
           "value": "本问题研究约数和比值的严格纪录与纪录指数在每个奇素数的倍数中的分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The predecessor test at exponent one is empty. Exponent zero is excluded from candidates and predecessors. A witness for bound one covers bound zero. Oddness excludes prime two.",
+        "correspondence": {
+          "conclusion": "For each odd prime and every lower bound, a positive strict record exponent at least that bound is divisible by the prime.",
+          "correspondence": "Each term of the positive increasing enumeration is at least as large as its position. Any record exponent at least the term of a prescribed position must occur at or after that position.",
+          "definitions": "Pages one and two define the divisor sum and its ratio to a positive argument. Page seventeen specializes the ratio to powers of two plus one and defines a strict record against every earlier positive exponent.",
+          "hypotheses": "The prime must be both prime and odd. Candidates and predecessors are positive. Theorem Thirty-Seven justifies the infinite enumeration in the source.",
+          "reviewer": "site-review-UMgtY5l_mVOfg4u-pUUnZRYEnbzNCGC5IaTwEIhFwzg",
+          "scope": "The target gives the affirmative proposition in Zelinsky’s plus-one question on page eighteen. The parity conjecture, minus-one divisibility and Conjecture Thirty-Six are independent source statements.",
+          "source_statement": "The first paragraph on page eighteen asks whether each odd prime divides the exponent at arbitrarily large positions in the strict record sequence for the abundance of powers of two plus one."
+        },
+        "dependencies": "The paper correspondence uses the definitions on pages one and two and the record definition and unboundedness on page seventeen. The Lean definition imports Mathlib for natural divisors, finite sums, rational arithmetic, primality, oddness and divisibility.",
+        "domains": "Positive integers give the original divisor-sum arguments, record candidates, predecessors and sequence positions. Lean uses naturals for discrete variables and rationals for abundance.",
+        "evidence": {
+          "audit_sha256": "770aec15c106065f7f8ebc8496e2ac234d37d5d1c462ee87d021470f95a4d9a7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a311354828b9bb85f4993ba98273e076cee056395c095e26ea7b80c554e5ef4"
+        },
+        "nonvacuity": "Theorem Thirty-Seven makes the record sequence infinite. The published list contains exponent three, illustrating divisibility by the odd prime three.",
+        "preparer": "site-publication-ac164d06d95cb5b342f217d4ed4a39190f2f0a1f",
+        "reviewer": "site-review-UMgtY5l_mVOfg4u-pUUnZRYEnbzNCGC5IaTwEIhFwzg",
+        "source_sha256": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d",
+        "target_digest": "1ab62d920c05543e41ff5ddec0292bfca0d2628cfa75ce7cb0c409811ea26ba8"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "ac164d06d95cb5b342f217d4ed4a39190f2f0a1f",
         "sha256": "a64a878a1509193533bf2e658c16c9a2aa3ec0993285af91d66784131dd4288d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1ab62d920c05543e41ff5ddec0292bfca0d2628cfa75ce7cb0c409811ea26ba8"
     }
   }
